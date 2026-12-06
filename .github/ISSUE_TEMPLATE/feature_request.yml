@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a feature or improvement.
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to achieve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - PWM input
+        - CRSF input
+        - Receiver compatibility
+        - Trigger / mode logic
+        - LED outputs
+        - Diagnostics / USB
+        - Configuration
+        - Hardware
+        - Documentation
+        - Other
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: contribution
+    attributes:
+      label: Can you help implement or test it?

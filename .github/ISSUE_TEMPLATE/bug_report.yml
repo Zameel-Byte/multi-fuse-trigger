@@ -1,0 +1,86 @@
+name: Bug report
+description: Report a reproducible firmware, receiver or hardware issue.
+title: "[BUG] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Do not include receiver binding secrets, credentials or personal data.
+  - type: input
+    id: board
+    attributes:
+      label: Board and MCU
+      placeholder: "STM32F401CCU6 Black Pill"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware commit or release
+    validations:
+      required: true
+  - type: input
+    id: ide
+    attributes:
+      label: STM32CubeIDE version
+  - type: input
+    id: receiver
+    attributes:
+      label: Receiver model and firmware
+      placeholder: "RadioMaster ER4; firmware version if known"
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: Affected subsystem
+      options:
+        - PWM input
+        - CRSF input
+        - Trigger / mode logic
+        - LED outputs
+        - USB diagnostics
+        - Startup / initialization
+        - Failsafe / signal loss
+        - Build / flashing
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: wiring
+    attributes:
+      label: Wiring and electrical details
+      description: Include pin mapping, signal voltage and common-ground details.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Power receiver... 2. Connect... 3. Observe..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and measurements
+      description: Paste USB logs, pulse-width measurements or relevant captures. Redact secrets.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I have not included credentials or private receiver secrets.
+          required: true
