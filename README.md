@@ -2,7 +2,7 @@
 
 **An open-source STM32-based RC LED control platform.**
 
-OpenRC LED is a community-driven firmware project for controlling LED outputs from RC receiver inputs. The initial target is the STM32F411CCU6 Black Pill board. The architecture is intended to grow to support multiple receiver protocols, including native PWM and CRSF.
+Multi Fuse is a community-driven firmware project for controlling channel outputs from RC receiver inputs. The initial target is the STM32F411CCU6 Black Pill board. The architecture is intended to grow to support multiple receiver protocols, including native PWM and CRSF.
 
 > **Project status:** Early development. This repository scaffold describes the project direction; not every listed feature is implemented or validated yet.
 
@@ -14,7 +14,7 @@ OpenRC LED is a community-driven firmware project for controlling LED outputs fr
 - Native PWM input support.
 - CRSF serial input support.
 - Configurable trigger and mode logic.
-- Multiple LED output control.
+- Multiple channel output control.
 - USB-based diagnostics.
 - Clear hardware and firmware documentation.
 - A maintainable architecture that welcomes community contributions.
@@ -30,7 +30,7 @@ OpenRC LED is a community-driven firmware project for controlling LED outputs fr
 | Mode input | PB14 — receiver CH3 PWM |
 | Status LED | PC13 — active LOW |
 | LED outputs | PB3, PB8, PB5, PB6, PB7, PA7, PB1, PA6, PB10, PB12 |
-| Receiver used for initial testing | RadioMaster ER4; ER5 compatibility to be tested |
+| Receiver used for initial testing | RadioMaster ER4; other pwm receiver compatibility to be tested |
 | Additional input protocol | CRSF — planned |
 
 Pin assignments are the current firmware design notes, not a guarantee that every pin is available on every Black Pill variant or board revision. Check the hardware and build configuration before wiring.
@@ -40,11 +40,11 @@ Pin assignments are the current firmware design notes, not a guarantee that ever
 | Feature | Status |
 |---|---|
 | STM32F411CCU6 target | Current target |
-| 10 GPIO LED outputs | Existing firmware design |
+| 10 GPIO channel outputs | Existing firmware design |
 | PWM trigger input | Under development / validation |
 | PWM mode input | Under development / validation |
 | RadioMaster ER4 testing | In progress |
-| RadioMaster ER5 testing | Planned |
+| FrSky X8R testing | Planned |
 | USB diagnostics | Under development |
 | CRSF input | Planned |
 | Receiver failsafe handling | Planned |
@@ -92,7 +92,7 @@ The firmware folders should be populated with the actual STM32CubeIDE project be
 
 ## Safety
 
-This project interfaces with RC receiver signals and external LED loads. Incorrect wiring, firmware defects, timer configuration or failsafe behaviour can cause unexpected outputs.
+This project interfaces with RC receiver signals and external loads. Incorrect wiring, firmware defects, timer configuration or failsafe behaviour can cause unexpected outputs.
 
 - Verify voltage levels and common ground before connecting signals.
 - Do not assume a receiver output is 5 V tolerant.
