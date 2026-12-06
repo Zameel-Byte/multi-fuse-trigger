@@ -24,23 +24,18 @@ static volatile uint32_t mode_falling_edges = 0U;
 /* Process rising and falling edges */
 static void PWM_ProcessEdge(PWM_Channel_t *channel,
                             GPIO_TypeDef *port,
-                            uint16_t pin,
-                            volatile uint32_t *rising_edges,
-                            volatile uint32_t *falling_edges)
+                            uint16_t pin)
 {
 	uint32_t now_us = TIM2->CNT;
 	GPIO_PinState pin_state = HAL_GPIO_ReadPin(port, pin);
 
 	if (pin_state == GPIO_PIN_SET)
 	{
-	    (*rising_edges)++;
 	    channel->rise_time = now_us;
 	    channel->have_rise = 1U;
 	}
 	else
 	{
-	    (*falling_edges)++;
-
 	    if (!channel->have_rise)
 	        return;
 
@@ -87,11 +82,6 @@ void PWM_Input_Init(void)
     mode_channel.valid = 0;
     mode_channel.valid_frames = 0;
 
-    trigger_rising_edges = 0U;
-    trigger_falling_edges = 0U;
-    mode_rising_edges = 0U;
-    mode_falling_edges = 0U;
-
     __set_PRIMASK(primask);
 }
 
@@ -104,18 +94,14 @@ void PWM_Input_EXTI_Callback(uint16_t GPIO_Pin)
         /* Receiver PWM CH2 -> PB15 -> Trigger */
         PWM_ProcessEdge(&trigger_channel,
                         GPIOB,
-                        GPIO_PIN_15,
-                        &trigger_rising_edges,
-                        &trigger_falling_edges);
+                        GPIO_PIN_15);
     }
     else if (GPIO_Pin == GPIO_PIN_14)
     {
         /* Receiver PWM CH3 -> PB14 -> Mode */
         PWM_ProcessEdge(&mode_channel,
                         GPIOB,
-                        GPIO_PIN_14,
-                        &mode_rising_edges,
-                        &mode_falling_edges);
+                        GPIO_PIN_14);
     }
 }
 

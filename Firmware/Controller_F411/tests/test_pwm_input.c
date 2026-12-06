@@ -71,18 +71,6 @@ static void assert_inputs_cleared(void)
     assert(status.mode_frames == 0U);
 }
 
-static void assert_edge_counts(uint32_t trigger_edges,
-                               uint32_t mode_edges)
-{
-    PWM_EdgeCounters_t edges = {0};
-    PWM_Input_GetEdgeCounters(&edges);
-
-    assert(edges.trigger_rising == trigger_edges);
-    assert(edges.trigger_falling == trigger_edges);
-    assert(edges.mode_rising == mode_edges);
-    assert(edges.mode_falling == mode_edges);
-}
-
 int main(void)
 {
     PWM_InputStatus_t status = {0};
@@ -91,7 +79,6 @@ int main(void)
     PWM_Input_Init();
     assert(PWM_Input_IsStable() == 0U);
     assert_inputs_cleared();
-    assert_edge_counts(0U, 0U);
 
     send_frames(PWM_REQUIRED_FRAMES - 1U);
     assert(PWM_Input_IsStable() == 0U);
@@ -103,10 +90,8 @@ int main(void)
     assert(status.mode_us == 1500U);
     assert(status.trigger_frames == PWM_REQUIRED_FRAMES);
     assert(status.mode_frames == PWM_REQUIRED_FRAMES);
-    assert_edge_counts(PWM_REQUIRED_FRAMES, PWM_REQUIRED_FRAMES);
 
     send_pulse(GPIO_PIN_15, 500U);
-    assert_edge_counts(PWM_REQUIRED_FRAMES + 1U, PWM_REQUIRED_FRAMES);
     PWM_Input_GetStatus(&status);
     assert(status.trigger_us == 0U);
     assert(status.trigger_valid == 0U);

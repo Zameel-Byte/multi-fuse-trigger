@@ -39,9 +39,9 @@ The firmware requires 20 valid frames per input and then 500 ms of stable signal
 
 PB14 (mode) and PB15 (trigger) use internal pull-downs in both the CubeMX configuration and firmware GPIO initialization. This keeps the inputs at a defined low level when the receiver is unpowered or disconnected. Verify the signal voltage is safe for the STM32 before connecting the receiver.
 
-The free GitHub Actions workflow runs host-side PWM startup, invalid-pulse, timeout and recovery tests, and checks that the CubeMX and firmware GPIO pull configurations stay aligned. USB diagnostics also report cumulative serviced rising/falling EXTI counts for CH2 and CH3 since boot. Zero counts indicate the MCU has not observed transitions on that input; nonzero counts with invalid/zero pulse readings mean edges are arriving but valid pulse widths are not being decoded. These automated checks do not replace the ER4 power-sequence bench test.
+The free GitHub Actions workflow runs host-side PWM startup, invalid-pulse, timeout and recovery tests, and checks that the CubeMX and firmware GPIO pull configurations stay aligned. These automated checks do not replace the ER4 power-sequence bench test.
 
-For the next ER4 or ER5A V2 run, record USB status continuously from before receiver power-up, note the CH2/CH3 edge counts and pulse readings during startup and after receiver power-cycle, measure both PWM pins during the failed startup, then move CH2 from below `1200 us` to above `1800 us` while the status reports `SAFETY:2`.
+For the next run, record USB status continuously from before receiver power-up, measure both PWM pins during the failed startup, note the elapsed time before and after the receiver power cycle, then move CH2 from below `1200 us` to above `1800 us` while the status reports `SAFETY:2`.
 
 ## ER5A V2 PWM compatibility (pending)
 
