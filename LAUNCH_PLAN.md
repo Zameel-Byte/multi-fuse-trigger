@@ -1,6 +1,6 @@
 # Multi Fuse — Public launch plan
 
-The repository is publicly accessible, but the project is not yet ready to be promoted as a fully open-source hardware release. Resolve the license and hardware-target issues below before announcing it as such.
+The repository is publicly accessible, but the project is not yet ready to be promoted as a complete open-source software and hardware release. Resolve the software-license and hardware-validation issues below before announcing it as such.
 
 ## Positioning
 
@@ -9,8 +9,8 @@ Multi Fuse is an RC receiver-controlled, ten-channel output-controller project d
 ## Before announcing
 
 1. Resolve the intended project license against bundled third-party licenses; replace the root license placeholder only after confirmation.
-2. Select a separate license for the KiCad design and manufacturing files.
-3. Reconcile the STM32F411CCU6 firmware target with the STM32F411CEU6 part listed in the PCB design and BOM.
+2. Apply CERN-OHL-S-2.0 to original KiCad design files and review third-party assets.
+3. Verify both STM32F411CCU6 and STM32F411CEU6 build targets and confirm the physical board variant before flashing or fabrication.
 4. Verify the command-line firmware build and document the flashing procedure for each supported board.
 5. Separate implemented, tested, planned and experimental features using recorded test results.
 6. Run KiCad ERC/DRC and regenerate manufacturing outputs from a reviewed board revision.
@@ -67,7 +67,7 @@ Multi Fuse is an RC receiver-controlled, ten-channel output-controller project d
 
 The current firmware targets an STM32F411CCU6 Black Pill. It reads PWM trigger and mode signals and controls ten output channels. CRSF input and configurable channel mapping are planned; hardware validation and receiver compatibility still need to be documented.
 
-The repository is not yet ready for an open-source release: third-party license compatibility and the custom-PCB MCU mismatch still need resolution. The immediate engineering focus is validating PWM startup and signal-loss behaviour, documenting RadioMaster ER4 / ER5 testing, and developing a separate CRSF input backend.
+The repository is not yet ready for a complete open-source software release: third-party license compatibility needs review, and custom-PCB fabrication outputs need hardware validation. The immediate engineering focus is validating PWM startup and signal-loss behaviour, documenting RadioMaster ER4 / ER5 testing, and developing a separate CRSF input backend.
 
 Development is open to the community. Help with firmware, protocol implementation, receiver testing, hardware validation, documentation and constructive feedback is welcome.
 

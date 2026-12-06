@@ -2,12 +2,17 @@
 
 ## Hardware revisions and status
 
-There are two different hardware targets in this repository; do not treat them as interchangeable:
+There are two hardware targets in this repository. They share the firmware
+peripheral configuration but have different flash capacities and build images:
 
-- **Firmware development target:** STM32F411CCU6 Black Pill.
-- **Custom PCB design:** the schematic, board and BOM specify an STM32F411CEU6.
+- **Development board:** STM32F411CCU6 Black Pill (256 KiB Flash).
+- **Custom PCB design:** the schematic, board and BOM specify an STM32F411CEU6 (512 KiB Flash).
 
-The custom PCB mismatch has not been resolved or validated. Treat its fabrication outputs as historical prototype files, not as a ready-to-order production package. Confirm the intended MCU, footprint, memory size, firmware target, pinout and board revision before fabrication.
+The command-line build supports both parts and selects the matching flash
+size. The checked-in STM32CubeIDE project targets CCU6. The custom PCB and its
+fabrication outputs remain unverified; do not treat them as a ready-to-order
+production package. Confirm the intended MCU, footprint, memory size, firmware
+image, pinout and board revision before fabrication or use.
 
 The RadioMaster ER4 ELRS PWM receiver has been bench-tested, but startup-order and receiver power-cycle recovery still need repeatable validation. ER5 compatibility is not tested.
 
@@ -38,11 +43,16 @@ The ten output GPIOs are driver-control signals, not load-power connections. Ver
 3. Run schematic electrical-rule checks and PCB design-rule checks; resolve or explicitly document all violations.
 4. Regenerate the BOM, placement data and Gerber/drill outputs from the reviewed PCB.
 5. Compare the regenerated outputs with the files in `production/`; never assume checked-in exports match the current board.
-6. Only order boards after the MCU discrepancy, pin mapping, clearances, BOM availability, licenses and fabrication outputs have been reviewed.
+6. Only order boards after the MCU variant, pin mapping, clearances, BOM availability, licenses and fabrication outputs have been reviewed.
 
 The `production/` directory contains a BOM, component-placement data, board STEP export, Gerber archive and individual Gerber/drill files. These files are included for review and reproducibility; their presence does not indicate a validated manufacturing release.
 
 KiCad `.kicad_prl` files are per-user application settings and should not be committed. A workstation-specific 3D model path may also be missing on other machines; this does not change the electrical or fabrication data.
+
+The original design files in the [`Hardware/`](../Hardware/) directory are
+licensed under CERN-OHL-S-2.0; see [the license](../Hardware/LICENSE) and
+[scope notice](../Hardware/README.md). Third-party library content remains
+under its own terms.
 
 ## Electrical checks
 

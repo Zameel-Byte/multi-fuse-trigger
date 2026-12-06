@@ -8,7 +8,7 @@ The repository is in early development. Do not tag a stable release or describe 
 - [ ] Review all source files for third-party code and license compatibility
 - [ ] Replace the root LICENSE placeholder with the complete, intended software license
 - [ ] Resolve the ST SLA0044 notices in the bundled HAL and USB middleware against the intended project license
-- [ ] Choose and add a separate license for hardware design files
+- [x] Choose and add CERN-OHL-S-2.0 for original hardware design files
 - [ ] Add clear license/provenance notices for vendored STM32 and USB middleware
 - [ ] Remove credentials, secrets and private receiver data
 
@@ -22,7 +22,7 @@ The repository is in early development. Do not tag a stable release or describe 
 
 ## Hardware and testing
 
-- [ ] Reconcile the STM32F411CEU6 part shown in the custom PCB files with the STM32F411CCU6 firmware target
+- [ ] Confirm the firmware image selected for each physical board matches its MCU marking and board revision
 - [ ] Confirm pin map against actual schematic and board
 - [ ] Add wiring diagram
 - [ ] Run and record KiCad ERC and DRC on the release revision

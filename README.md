@@ -12,8 +12,8 @@ Multi Fuse is a receiver-controlled, ten-channel output-controller project devel
 
 | Function | Assignment |
 |---|---|
-| MCU | STM32F411CCU6 |
-| Development board | STM32 Black Pill |
+| Supported MCU targets | STM32F411CCU6 (256 KiB Flash), STM32F411CEU6 (512 KiB Flash) |
+| Development board | STM32F411CCU6 Black Pill |
 | Firmware project | STM32CubeIDE (`Multi_Fuse`) |
 | Trigger input | PB15 — receiver CH2 PWM |
 | Mode input | PB14 — receiver CH3 PWM |
@@ -46,7 +46,7 @@ These are behaviours present in the source; they are not a claim that the system
 
 | Feature | Status |
 |---|---|
-| STM32F411CCU6 firmware target | Configured |
+| STM32F411CCU6 and CEU6 firmware targets | Configured; separate images |
 | Ten channel GPIO outputs | Implemented; electrical validation pending |
 | PWM trigger and mode input | Implemented; receiver validation pending |
 | Startup gating and signal timeout | Implemented; bench validation pending |
@@ -77,11 +77,11 @@ Documentation/             Hardware, testing, roadmap and release notes
 3. Confirm that your physical board and MCU match the firmware target before flashing.
 4. Bench-test with channel loads disconnected or safely current-limited before connecting external equipment.
 
-The command-line build produces `.elf`, `.hex` and `.bin` files under `Firmware/Controller_F411/build/`. GitHub Actions builds the firmware and runs host-side regression checks on every push to `main` and matching pull requests.
+The command-line build produces separate `.elf`, `.hex` and `.bin` files for both MCU variants under `Firmware/Controller_F411/build/`. GitHub Actions builds both targets and runs host-side regression checks on every push to `main` and matching pull requests.
 
 ## Hardware files
 
-The KiCad design and manufacturing exports are provided under [`Hardware/STM32F4XX_FUSE_LOGIC`](Hardware/STM32F4XX_FUSE_LOGIC). These files are not currently approved as a fabrication release: the PCB design and BOM specify an STM32F411CEU6, while the firmware target is an STM32F411CCU6 Black Pill. Review [the hardware notes](Documentation/HARDWARE.md) before using any manufacturing outputs.
+The KiCad design and manufacturing exports are provided under [`Hardware/STM32F4XX_FUSE_LOGIC`](Hardware/STM32F4XX_FUSE_LOGIC). The custom PCB specifies an STM32F411CEU6; its fabrication files are still unverified and are not an approved production release. Review [the hardware notes](Documentation/HARDWARE.md) before using any manufacturing outputs.
 
 ## Safety
 
@@ -104,7 +104,7 @@ Priorities are receiver validation, output and failsafe testing, CRSF input, and
 
 ## License
 
-The root `LICENSE` file currently states an intention to use GPL-3.0-only but is still a placeholder, not a complete license. Vendored STM32 HAL and USB middleware also carry separate ST terms, whose compatibility with the intended project license has not been resolved. Hardware design files do not yet have a separate license. Review [third-party notices](Documentation/THIRD_PARTY_NOTICES.md) and the [release checklist](Documentation/RELEASE_CHECKLIST.md) before treating the repository as an open-source release or redistributing it.
+The original hardware design files are licensed under CERN-OHL-S-2.0; see [`Hardware/LICENSE`](Hardware/LICENSE). The root `LICENSE` records that the software license is unresolved; the project previously stated an intention to use GPL-3.0-only. Vendored STM32 HAL and USB middleware carry separate ST terms whose compatibility with the intended software license has not been resolved. Review [third-party notices](Documentation/THIRD_PARTY_NOTICES.md) and the [release checklist](Documentation/RELEASE_CHECKLIST.md) before treating the entire repository as an open-source software release or redistributing firmware.
 
 ## Project links
 

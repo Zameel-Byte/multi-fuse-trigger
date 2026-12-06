@@ -1,5 +1,15 @@
-PROJECT := Multi_Fuse
-BUILD_DIR ?= build
+MCU ?= CCU6
+
+ifeq ($(MCU),CCU6)
+FLASH_SIZE_BYTES := 262144
+else ifeq ($(MCU),CEU6)
+FLASH_SIZE_BYTES := 524288
+else
+$(error Unsupported MCU '$(MCU)'; choose CCU6 or CEU6)
+endif
+
+PROJECT := Multi_Fuse_$(MCU)
+BUILD_DIR ?= build/$(MCU)
 
 CC := arm-none-eabi-gcc
 OBJCOPY := arm-none-eabi-objcopy
@@ -22,6 +32,7 @@ CFLAGS += -ffunction-sections -fdata-sections
 ASFLAGS += $(CPU_FLAGS) -g3
 LDFLAGS += $(CPU_FLAGS)
 LDFLAGS += -TSTM32F411CCUX_FLASH.ld
+LDFLAGS += -Wl,--defsym=__flash_size__=$(FLASH_SIZE_BYTES)
 LDFLAGS += -Wl,--gc-sections
 LDFLAGS += -Wl,-Map=$(BUILD_DIR)/$(PROJECT).map
 LDFLAGS += --specs=nano.specs --specs=nosys.specs

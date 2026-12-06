@@ -9,9 +9,10 @@ This roadmap is a planning document, not a promise of delivery dates. Priorities
 - [x] Add a reproducible GNU Arm command-line firmware build
 - [ ] Verify STM32CubeIDE clean-clone build
 - [ ] Document board wiring and pin assignments
-- [ ] Reconcile the STM32F411CCU6 firmware target with the STM32F411CEU6 part listed in the PCB schematic
+- [x] Provide separate CCU6 and CEU6 command-line firmware builds
+- [ ] Validate the CEU6 custom PCB and its manufacturing outputs
 - [ ] Establish baseline build and bench-test procedure
-- [ ] Select and apply a license for the hardware design files
+- [x] Select and apply CERN-OHL-S-2.0 to original hardware design files
 
 ## Milestone 1 — PWM reliability
 

@@ -49,4 +49,13 @@ jobs:
             make
 
       - name: Build firmware
-        run: make -C Firmware/Controller_F411
+        run: |
+          make -C Firmware/Controller_F411 MCU=CCU6
+          make -C Firmware/Controller_F411 MCU=CEU6
+
+      - name: Verify linker Flash sizes
+        run: |
+          python3 Firmware/Controller_F411/tests/check_linker_flash_size.py \
+            CCU6 Firmware/Controller_F411/build/CCU6/Multi_Fuse_CCU6.map
+          python3 Firmware/Controller_F411/tests/check_linker_flash_size.py \
+            CEU6 Firmware/Controller_F411/build/CEU6/Multi_Fuse_CEU6.map

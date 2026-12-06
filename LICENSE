@@ -1,10 +1,10 @@
-SPDX-License-Identifier: GPL-3.0-only
+Software license status: unresolved.
 
-This project intends to be distributed under the GNU General Public License
-version 3 only.
+This file is not a software license grant. The project previously expressed
+an intention to use GPL-3.0-only, but the complete license was not provided
+and bundled third-party license terms require review before a compatible
+software license can be selected.
 
-IMPORTANT: Before the first public source release, replace this placeholder
-with the complete, unmodified GPL-3.0 license text.
-
-Official license text:
-https://www.gnu.org/licenses/gpl-3.0.txt
+Do not assume the firmware or bundled software may be redistributed under
+GPL-3.0-only or another single project-wide license. See
+Documentation/THIRD_PARTY_NOTICES.md for the notices found in the repository.

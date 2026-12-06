@@ -69,4 +69,4 @@ Follow the style of the surrounding code. Use meaningful names, consistent inden
 
 The project-wide license is not finalized. Do not assume a contribution can be redistributed under a particular license until the maintainers resolve the project licensing. Do not submit code copied from sources with incompatible terms. Identify third-party code and its license clearly.
 
-The root `LICENSE` is currently incomplete, and bundled STM32 components carry separate terms. Do not assume every file is covered by one project-wide license; see [the third-party notices](Documentation/THIRD_PARTY_NOTICES.md). License compatibility must be resolved before a release.
+The root `LICENSE` records unresolved software licensing, and bundled STM32 components carry separate terms. Do not assume every file is covered by one project-wide license; see [the third-party notices](Documentation/THIRD_PARTY_NOTICES.md). License compatibility must be resolved before a release.
