@@ -2,6 +2,8 @@
 
 Record each result with the firmware commit, board revision, confirmed MCU marking, receiver model and test setup. No test result should be treated as validated until measurements and pass/fail criteria are recorded; a successful compile is not hardware validation.
 
+When sharing results publicly, use the [Hardware validation report issue form](https://github.com/Zameel-Byte/multi-fuse-trigger/issues/new?template=hardware_validation.yml) so that board, receiver, power sequence and measurements are recorded consistently.
+
 ## PWM input test record
 
 | Field | Value |

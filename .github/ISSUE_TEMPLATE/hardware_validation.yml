@@ -1,0 +1,74 @@
+name: Hardware validation report
+description: Report measured behavior on a specific board and receiver setup.
+title: "[HARDWARE TEST] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share repeatable measurements, not assumptions. Do not connect external loads unless their driver and power limits are understood. Never include binding secrets or personal data.
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware commit or release
+      description: Include the full commit hash when possible.
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board revision and MCU marking
+      placeholder: "STM32F411CCU6 Black Pill; board revision if known"
+    validations:
+      required: true
+  - type: input
+    id: receiver
+    attributes:
+      label: Receiver model and firmware
+    validations:
+      required: true
+  - type: dropdown
+    id: startup_order
+    attributes:
+      label: Power sequence tested
+      options:
+        - Receiver first, then MCU
+        - MCU first, then receiver
+        - Simultaneous power-up
+        - Receiver power cycle while MCU remains on
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: signal
+    attributes:
+      label: Signal voltage, common ground and PWM rate
+      description: Record measured values where possible.
+  - type: textarea
+    id: procedure
+    attributes:
+      label: Test procedure
+      description: List the exact steps, starting conditions and wait times.
+    validations:
+      required: true
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Measurements and observed behavior
+      description: Include USB status, pulse widths, output states and instrument readings.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Pass
+        - Fail
+        - Inconclusive
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes or captures
+      description: Attach photos or scope/logic-analyzer captures if useful.

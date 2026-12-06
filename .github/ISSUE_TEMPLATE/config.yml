@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions and project discussion
-    url: https://github.com/<YOUR-GITHUB-USERNAME>/OpenRC-LED/discussions
-    about: Ask questions, share ideas and discuss the roadmap.
+    url: https://github.com/Zameel-Byte/multi-fuse-trigger/issues
+    about: Ask questions, share measured results and discuss the roadmap.
