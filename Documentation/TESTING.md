@@ -20,6 +20,23 @@ Record each result with the firmware commit, board revision, confirmed MCU marki
 | Signal-loss response | |
 | Result / notes | |
 
+## ER4 PWM power-sequence observation
+
+Initial bench observations reported with the RadioMaster ER4 ELRS receiver:
+
+- Receiver powered before the STM32: channel outputs respond as expected.
+- STM32 powered before the receiver, with PWM and ground still connected while receiver power is cycled: USB diagnostics continue, but the reported readings remain at zero and `SAFETY:0`.
+- On a later receiver power cycle, valid inputs were observed: trigger `989 us`, mode `1500 us` or `2012 us`, both channels at `V:1 F:20`, and `SAFETY:2`. This confirms input capture recovered, but does not by itself confirm output activation.
+- Time waited for recovery, MCU board revision, receiver supply voltage and PWM update rate were not recorded. Repeat the test while capturing these details before considering startup recovery validated.
+
+`SAFETY:0` means waiting for receiver signals, `SAFETY:1` means validating stable signals, and `SAFETY:2` means active. These states are not CPU fault codes. In the observations above, continuing USB output indicates that the firmware loop was still running.
+
+The `989 us` trigger value is a valid low position. It will not activate an output: CH2 must rise above `1800 us`, and CH3 selects whether one, two or three successive outputs are activated. Verify the trigger value crosses that threshold after `SAFETY:2` before concluding the outputs have failed.
+
+The firmware requires 20 valid frames per input and then 500 ms of stable signal before becoming active. At a 50 Hz frame rate, this is about 0.9 seconds after valid pulses begin; allow at least 2 seconds when repeating the test and record the actual receiver update rate.
+
+For the next run, record USB status continuously from before receiver power-up, measure both PWM pins during the failed startup, note the elapsed time before and after the receiver power cycle, then move CH2 from below `1200 us` to above `1800 us` while the status reports `SAFETY:2`.
+
 ## Channel-output test record
 
 | Field | Value |

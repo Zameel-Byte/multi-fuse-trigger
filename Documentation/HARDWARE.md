@@ -4,7 +4,7 @@
 
 - MCU: STM32F411CCU6
 - Board: STM32 Black Pill
-- Receiver: PWM-compatible RC receiver; RadioMaster ER4 / ER5 validation is not yet documented.
+- Receiver: RadioMaster ER4 ELRS PWM tested; startup-order recovery remains unresolved. ER5 is not yet tested.
 
 The PCB schematic currently identifies an STM32F411CEU6, while the firmware project targets an STM32F411CCU6. Confirm the fitted part and verify the schematic, PCB, firmware configuration and board pinout agree before fabrication or use.
 

@@ -19,6 +19,7 @@ This roadmap is a planning document, not a promise of delivery dates. Priorities
 - [ ] Reject stale and out-of-range pulse measurements
 - [ ] Add signal timeout and safe default behaviour
 - [ ] Test repeated cold starts and power cycles
+- [ ] Reproduce and resolve the ER4 receiver startup / power-cycle recovery issue
 - [ ] Validate all ten channel outputs and external driver limits
 - [ ] Publish ER4 test results; test ER5 separately
 

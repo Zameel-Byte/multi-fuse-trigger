@@ -34,7 +34,7 @@ The GPIO pins are control signals for the external output-driver circuitry; do n
 
 - The firmware reads receiver CH2 as the trigger and CH3 as the mode input.
 - It waits for both PWM inputs to become valid and remain stable before enabling the application logic.
-- The mode selects how many successive output channels are activated on each trigger rising edge: one, two or three.
+- CH2 must rise above 1800 us to trigger an output; CH3 selects how many successive channels are activated: one, two or three.
 - Loss of valid receiver input returns the firmware to its safe state and clears the channel outputs.
 - USB CDC diagnostics report PWM status and the current safety state.
 
@@ -49,7 +49,8 @@ These are behaviours present in the source; they are not a claim that the system
 | PWM trigger and mode input | Implemented; receiver validation pending |
 | Startup gating and signal timeout | Implemented; bench validation pending |
 | USB CDC diagnostics | Implemented; validation pending |
-| RadioMaster ER4 / ER5 compatibility | Not yet documented as validated |
+| RadioMaster ER4 PWM | Works receiver-first; MCU-first startup/power-cycle recovery issue remains under investigation |
+| RadioMaster ER5 compatibility | Not yet tested |
 | CRSF input | Planned |
 | Configurable channel mapping | Planned |
 | Firmware update / bootloader | Planned |

@@ -56,6 +56,7 @@ static void PWM_ProcessEdge(PWM_Channel_t *channel,
 	    {
 	        channel->valid = 0U;
 	        channel->valid_frames = 0U;
+	        channel->width = 0U;
 	    }
 	}
 }
@@ -144,6 +145,7 @@ uint8_t PWM_Input_IsStable(void)
         trigger_channel.valid = 0U;
         trigger_channel.valid_frames = 0U;
         trigger_channel.have_rise = 0U;
+        trigger_channel.width = 0U;
     }
 
     /* Check mode timeout */
@@ -152,6 +154,7 @@ uint8_t PWM_Input_IsStable(void)
         mode_channel.valid = 0U;
         mode_channel.valid_frames = 0U;
         mode_channel.have_rise = 0U;
+        mode_channel.width = 0U;
     }
 
     uint8_t stable =
