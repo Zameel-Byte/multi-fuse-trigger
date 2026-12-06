@@ -1,8 +1,8 @@
-# OpenRC LED — Public launch plan
+# Multi Fuse — Public launch plan
 
 ## Positioning
 
-OpenRC LED is an open-source STM32-based RC LED control platform. It starts with an STM32F401CCU6 Black Pill implementation and aims to support multiple receiver input methods, beginning with native PWM and planned CRSF support.
+Multi Fuse is an open-source STM32-based RC Channel control platform. It starts with an STM32F411CCU6 Black Pill implementation and aims to support multiple receiver input methods, beginning with native PWM and planned CRSF support.
 
 ## Before announcing
 
@@ -18,7 +18,7 @@ OpenRC LED is an open-source STM32-based RC LED control platform. It starts with
 ## First public milestones
 
 - PWM input reliability and receiver startup behaviour.
-- RadioMaster ER4 / ER5 validation.
+- RadioMaster ER4 / PWM validation.
 - CRSF UART input backend.
 - Signal-loss and failsafe behaviour.
 - USB diagnostics and documentation.
@@ -61,11 +61,11 @@ Publish a transparent funding note describing what money will be used for. Do no
 
 ## Launch announcement draft
 
-OpenRC LED is an open-source STM32-based RC LED control platform.
+Multi Fuse is an open-source STM32-based RC LED control platform.
 
-The project starts with an STM32F401CCU6 Black Pill implementation and aims to grow into a flexible RC electronics platform with native PWM and CRSF receiver input support, configurable control logic, LED outputs and better diagnostics.
+The project starts with an STM32F411CCU6 Black Pill implementation and aims to grow into a flexible RC electronics platform with native PWM and CRSF receiver input support, configurable control logic, Channel outputs and better diagnostics.
 
-The immediate engineering focus is making PWM input reliable across receiver startup conditions, validating RadioMaster ER4 / ER5 behaviour, and developing a clean CRSF input backend.
+The immediate engineering focus is making PWM input reliable across receiver startup conditions, validating RadioMaster ER4 / PWM behaviour, and developing a clean CRSF input backend.
 
 I'm opening development to the community. I would appreciate help with firmware, protocol implementation, receiver testing, hardware validation, documentation and constructive feedback.
 
