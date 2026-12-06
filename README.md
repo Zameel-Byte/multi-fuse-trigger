@@ -1,138 +1,101 @@
-# Multi Fuse Trigger
+# Multi Fuse
 
-**An open-source STM32-based RC LED control platform.**
+Multi Fuse is an open-source, receiver-controlled, ten-channel output controller. The current firmware project targets an STM32F411CCU6 Black Pill and uses two PWM receiver channels to control ten switched outputs.
 
-OpenRC LED is a community-driven firmware project for controlling LED outputs from RC receiver inputs. The initial target is the STM32F411CCU6 Black Pill board. The architecture is intended to grow to support multiple receiver protocols, including native PWM and CRSF.
-
-> **Project status:** Early development. This repository scaffold describes the project direction; not every listed feature is implemented or validated yet.
-
-**Built openly. Improved together.**
-
-## Goals
-
-- Reliable RC receiver input handling.
-- Native PWM input support.
-- CRSF serial input support.
-- Configurable trigger and mode logic.
-- Multiple LED output control.
-- USB-based diagnostics.
-- Clear hardware and firmware documentation.
-- A maintainable architecture that welcomes community contributions.
+> **Status:** Early development. Firmware is present, but receiver compatibility, output wiring and safety behaviour still require documented bench validation. Planned features are identified below.
 
 ## Current hardware target
 
-| Item | Current target / assignment |
+| Function | Assignment |
 |---|---|
 | MCU | STM32F411CCU6 |
-| Board | STM32 Black Pill |
-| IDE | STM32CubeIDE |
+| Development board | STM32 Black Pill |
+| Firmware project | STM32CubeIDE (`Multi_Fuse`) |
 | Trigger input | PB15 — receiver CH2 PWM |
 | Mode input | PB14 — receiver CH3 PWM |
 | Status LED | PC13 — active LOW |
-| LED outputs | PB3, PB8, PB5, PB6, PB7, PA7, PB1, PA6, PB10, PB12 |
-| Receiver used for initial testing | RadioMaster ER4; ER5 compatibility to be tested |
-| Additional input protocol | CRSF — planned |
+| Channel outputs | CH1–CH10; GPIO mapping below |
 
-Pin assignments are the current firmware design notes, not a guarantee that every pin is available on every Black Pill variant or board revision. Check the hardware and build configuration before wiring.
+| Output channel | MCU pin | Output channel | MCU pin |
+|---|---|---|---|
+| CH1 | PB3 | CH6 | PA7 |
+| CH2 | PB8 | CH7 | PB1 |
+| CH3 | PB5 | CH8 | PA6 |
+| CH4 | PB6 | CH9 | PB10 |
+| CH5 | PB7 | CH10 | PB12 |
+
+The GPIO pins are control signals for the external output-driver circuitry; do not connect loads directly unless their electrical requirements are within the MCU pin ratings. Verify every pin against the exact board revision before wiring.
+
+## Firmware behaviour
+
+- The firmware reads receiver CH2 as the trigger and CH3 as the mode input.
+- It waits for both PWM inputs to become valid and remain stable before enabling the application logic.
+- The mode selects how many successive output channels are activated on each trigger rising edge: one, two or three.
+- Loss of valid receiver input returns the firmware to its safe state and clears the channel outputs.
+- USB CDC diagnostics report PWM status and the current safety state.
+
+These are behaviours present in the source; they are not a claim that the system has passed hardware validation.
 
 ## Feature status
 
 | Feature | Status |
 |---|---|
-| STM32F411CCU6 target | Current target |
-| 10 GPIO LED outputs | Existing firmware design |
-| PWM trigger input | Under development / validation |
-| PWM mode input | Under development / validation |
-| RadioMaster ER4 testing | In progress |
-| RadioMaster ER5 testing | Planned |
-| USB diagnostics | Under development |
+| STM32F411CCU6 firmware target | Configured |
+| Ten channel GPIO outputs | Implemented; electrical validation pending |
+| PWM trigger and mode input | Implemented; receiver validation pending |
+| Startup gating and signal timeout | Implemented; bench validation pending |
+| USB CDC diagnostics | Implemented; validation pending |
+| RadioMaster ER4 / ER5 compatibility | Not yet documented as validated |
 | CRSF input | Planned |
-| Receiver failsafe handling | Planned |
 | Configurable channel mapping | Planned |
 | Firmware update / bootloader | Planned |
-| Additional MCU targets | Future |
 
-A feature is not considered **supported** until its implementation, wiring, limitations and test results are documented.
+A feature is not considered **supported** until implementation limits, hardware requirements and test results are documented.
 
 ## Repository layout
 
 ```text
-OpenRC-LED/
-├── Firmware/
-│   └── STM32F411/
-├── Hardware/
-│   ├── Schematics/
-│   ├── PCB/
-│   └── Pinout/
-├── Documentation/
-├── Tests/
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   └── PULL_REQUEST_TEMPLATE.md
-├── README.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── SECURITY.md
-└── LICENSE
+Firmware/
+└── Controller_F411/       STM32CubeIDE source and configuration
+Hardware/
+└── STM32F4XX_FUSE_LOGIC/  Schematics, PCB and production files
+Documentation/             Hardware, testing, roadmap and release notes
+.github/                    Issue and pull-request templates
 ```
 
-The firmware folders should be populated with the actual STM32CubeIDE project before publishing a firmware release. Do not upload generated build output, local IDE metadata, secrets, receiver binding data or unrelated personal files.
+## Build and setup
 
-## Getting started
-
-1. Read the hardware notes in `Documentation/` before connecting a receiver.
+1. Read [the hardware notes](Documentation/HARDWARE.md) and [the bench-test guide](Documentation/TESTING.md) before connecting receiver or output wiring.
 2. Install STM32CubeIDE.
-3. Open the STM32F411 project once it has been added to this repository.
-4. Review the configured clock tree, GPIO assignments, timer channels and UART settings.
-5. Build the firmware.
-6. Test with the LED outputs disconnected or current-limited first.
-7. Verify receiver signal loss and startup behaviour before connecting the system to a live RC platform.
-
-**There is not yet a verified, universal build-and-flash procedure.** It will be added with the first reproducible source release.
+3. Import `Firmware/Controller_F411` as an existing STM32CubeIDE project. Its IDE project name is `Multi_Fuse`.
+4. Review the MCU, clock, GPIO and receiver-input configuration for your board revision.
+5. Build with STM32CubeIDE. A clean-clone build and a universal flashing procedure have not yet been documented.
+6. Bench-test with channel loads disconnected or safely current-limited before connecting external equipment.
 
 ## Safety
 
-This project interfaces with RC receiver signals and external LED loads. Incorrect wiring, firmware defects, timer configuration or failsafe behaviour can cause unexpected outputs.
+This project connects RC receiver signals to external switched loads. Incorrect wiring, firmware defects or signal-loss behaviour can cause unexpected activation.
 
-- Verify voltage levels and common ground before connecting signals.
-- Do not assume a receiver output is 5 V tolerant.
-- Use appropriate current limiting and power switching for LED loads.
-- Test failsafe and signal-loss behaviour on the bench.
-- Do not use experimental firmware in safety-critical or flight-critical systems.
-- Never connect or disconnect wiring while the system is powered unless the hardware is designed for it.
+- Verify signal voltage and common ground before connecting a receiver.
+- Do not assume receiver outputs or MCU pins are 5 V tolerant.
+- Drive external loads through suitable driver circuitry and a correctly rated power supply.
+- Validate startup, signal-loss and power-sequencing behaviour on the bench.
+- Do not use this early-stage project in flight-critical or other safety-critical systems.
+- Never connect or disconnect wiring while powered unless the hardware is designed for it.
 
 ## Contributing
 
-Contributions are welcome: firmware, protocol support, testing, documentation, hardware validation and bug reports.
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md), check existing issues and include clear reproduction steps and test details.
+Contributions to firmware, protocol support, testing, documentation and hardware validation are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), check existing issues, and include reproducible steps and actual test results.
 
 ## Roadmap
 
-1. Stabilize PWM capture and validate startup behaviour with supported receivers.
-2. Establish reliable trigger and mode decoding.
-3. Add CRSF as a separate UART-based input backend.
-4. Add signal-loss detection, failsafe handling and channel mapping.
-5. Improve diagnostics, configuration and documentation.
-6. Expand hardware and MCU support based on community testing.
-
-See the GitHub Issues and Projects pages for the active work list.
-
-## Support the project
-
-Open-source contributions are the most valuable support. Testing on different receivers and boards, reporting reproducible bugs, improving documentation and submitting reviewed pull requests all help.
-
-Financial contributions may be added later to support prototype PCBs, components, test equipment and development. Any funding page should explain how funds will be used and report progress transparently.
+Priorities are receiver validation, output and failsafe testing, CRSF input, and improved diagnostics and documentation. See [the roadmap](Documentation/ROADMAP.md) and [the launch plan](LAUNCH_PLAN.md).
 
 ## License
 
-Firmware source code is intended to be licensed under **GNU General Public License v3.0 only (GPL-3.0-only)**. Confirm that all included code can be distributed under this license and add the complete GPL-3.0 license text before the first public source release.
-
-Hardware design files, if published, should receive a separately selected open-hardware license. Do not assume the firmware license automatically covers hardware files.
+The `LICENSE` file currently contains a placeholder for GPL-3.0-only, not the complete license text. Replace it with the complete license and confirm third-party code provenance before a public source release. Hardware files may require a separate license.
 
 ## Project links
 
-- Repository: `https://github.com/<YOUR-GITHUB-USERNAME>/OpenRC-LED`
-- Discussions: enable GitHub Discussions after creating the repository.
-- Issues: use the repository Issues tab.
-- Funding: add a verified funding link only after setting up the relevant account.
+- Repository: <https://github.com/Zameel-Byte/multi-fuse-trigger>
+- Issues and discussions: use the repository tabs.

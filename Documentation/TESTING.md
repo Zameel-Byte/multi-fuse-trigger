@@ -1,16 +1,16 @@
-# Bench testing and validation
+# Multi Fuse bench testing and validation
 
-Record test results with firmware commit, board revision, receiver model and test setup. Never mark a feature as supported based only on a successful compile.
+Record each result with the firmware commit, board revision, confirmed MCU marking, receiver model and test setup. No test result should be treated as validated until measurements and pass/fail criteria are recorded; a successful compile is not hardware validation.
 
 ## PWM input test record
 
 | Field | Value |
 |---|---|
 | Firmware commit | |
-| MCU / board | STM32F401CCU6 Black Pill |
+| MCU / board | STM32F411CCU6 Black Pill |
 | Receiver | |
 | Receiver firmware | |
-| Input pin | PB15 / PB14 |
+| Input pins | PB15 (receiver CH2 trigger) / PB14 (receiver CH3 mode) |
 | Signal voltage | |
 | Common ground verified | |
 | Pulse range measured | |
@@ -18,6 +18,20 @@ Record test results with firmware commit, board revision, receiver model and tes
 | Startup order | |
 | Cold-start repetitions | |
 | Signal-loss response | |
+| Result / notes | |
+
+## Channel-output test record
+
+| Field | Value |
+|---|---|
+| Firmware commit | |
+| Board revision and MCU marking | |
+| Output driver / load | |
+| Supply voltage and current limit | |
+| Channels tested | |
+| Startup output state | |
+| Trigger and mode response | |
+| Signal-loss output state | |
 | Result / notes | |
 
 ## CRSF test record
@@ -46,5 +60,6 @@ Record test results with firmware commit, board revision, receiver model and tes
 - [ ] Repeat cold starts.
 - [ ] Test neutral, minimum and maximum channel positions.
 - [ ] Disconnect receiver signal and verify safe behaviour.
-- [ ] Confirm LED outputs do not activate unexpectedly during startup.
+- [ ] Confirm all channel outputs remain inactive during startup and signal loss.
+- [ ] Verify output-driver and load current limits independently of the MCU GPIO limits.
 - [ ] Record raw measurements and firmware commit.

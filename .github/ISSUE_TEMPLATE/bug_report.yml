@@ -11,7 +11,7 @@ body:
     id: board
     attributes:
       label: Board and MCU
-      placeholder: "STM32F401CCU6 Black Pill"
+      placeholder: "STM32F411CCU6 Black Pill"
     validations:
       required: true
   - type: input
@@ -37,7 +37,7 @@ body:
         - PWM input
         - CRSF input
         - Trigger / mode logic
-        - LED outputs
+        - Channel outputs
         - USB diagnostics
         - Startup / initialization
         - Failsafe / signal loss

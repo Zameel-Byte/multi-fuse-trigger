@@ -1,6 +1,6 @@
-# Contributing to OpenRC LED
+# Contributing to Multi Fuse
 
-Thank you for helping improve OpenRC LED. Contributions of code, testing, documentation, hardware validation and issue reports are welcome.
+Thank you for helping improve Multi Fuse. Contributions of code, testing, documentation, hardware validation and issue reports are welcome.
 
 ## Before you start
 
@@ -12,11 +12,11 @@ Thank you for helping improve OpenRC LED. Contributions of code, testing, docume
 ## Good first contributions
 
 - Reproduce and document PWM input behaviour.
-- Test startup order with RadioMaster ER4 and ER5 receivers.
+- Test startup order with RadioMaster ER4 and ER5 receivers and report measured results.
 - Record timer/channel configuration and measured pulse widths.
 - Improve USB diagnostic messages.
 - Add CRSF protocol research, decoder tests or documentation.
-- Validate GPIO output behaviour and document board revisions.
+- Validate channel-output behaviour and document board revisions.
 - Improve setup and troubleshooting instructions.
 
 ## Bug reports

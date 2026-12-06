@@ -174,7 +174,7 @@ int main(void)
       Error_Handler();
   }
 
-  /* Initialize LED outputs and force all LEDs OFF */
+  /* Initialize channel outputs and force them OFF */
   LED_Init();
 
   /* Initialize PWM input capture */

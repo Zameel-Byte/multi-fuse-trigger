@@ -1,4 +1,4 @@
-# OpenRC LED Roadmap
+# Multi Fuse roadmap
 
 This roadmap is a planning document, not a promise of delivery dates. Priorities may change based on testing and community feedback.
 
@@ -8,6 +8,7 @@ This roadmap is a planning document, not a promise of delivery dates. Priorities
 - [ ] Confirm license and third-party code provenance
 - [ ] Add reproducible STM32CubeIDE project
 - [ ] Document board wiring and pin assignments
+- [ ] Reconcile the STM32F411CCU6 firmware target with the STM32F411CEU6 part listed in the PCB schematic
 - [ ] Establish baseline build and bench-test procedure
 
 ## Milestone 1 — PWM reliability
@@ -18,6 +19,7 @@ This roadmap is a planning document, not a promise of delivery dates. Priorities
 - [ ] Reject stale and out-of-range pulse measurements
 - [ ] Add signal timeout and safe default behaviour
 - [ ] Test repeated cold starts and power cycles
+- [ ] Validate all ten channel outputs and external driver limits
 - [ ] Publish ER4 test results; test ER5 separately
 
 ## Milestone 2 — CRSF input

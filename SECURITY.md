@@ -2,7 +2,7 @@
 
 ## Scope
 
-OpenRC LED is early-stage embedded firmware. Security reports involving receiver input parsing, unsafe configuration handling, unintended output activation, memory corruption or other exploitable behaviour are welcome.
+Multi Fuse is early-stage embedded firmware for an STM32F411CCU6 target. Security reports involving receiver input parsing, unsafe configuration handling, unintended channel activation, memory corruption or other exploitable behaviour are welcome.
 
 ## Reporting a vulnerability
 

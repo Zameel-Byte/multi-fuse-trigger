@@ -1,14 +1,14 @@
-# OpenRC LED — Public launch plan
+# Multi Fuse — Public launch plan
 
 ## Positioning
 
-OpenRC LED is an open-source STM32-based RC LED control platform. It starts with an STM32F401CCU6 Black Pill implementation and aims to support multiple receiver input methods, beginning with native PWM and planned CRSF support.
+Multi Fuse is an open-source RC receiver-controlled, ten-channel output controller. The current firmware targets an STM32F411CCU6 Black Pill and reads PWM trigger and mode signals. CRSF support is planned, not implemented.
 
 ## Before announcing
 
 1. Publish the repository with a complete, reproducible source tree.
-2. Replace the license placeholder with the full GPL-3.0 text after checking code provenance.
-3. Add actual wiring diagrams and confirm all pin assignments.
+2. Replace the license placeholder with the complete GPL-3.0 text after checking code provenance.
+3. Reconcile the STM32F411CCU6 firmware target with the STM32F411CEU6 part listed in the PCB schematic; confirm wiring and pin assignments.
 4. Add build and flash instructions.
 5. Separate implemented, tested, planned and experimental features.
 6. Add a short bench demonstration video showing the current working firmware.
@@ -36,7 +36,7 @@ Avoid posting the same promotional message repeatedly. Share useful technical pr
 ## Launch sequence
 
 ### Post 1 — Project introduction
-Explain the problem, current hardware, what works today, what is experimental and why the project is open source.
+Explain the problem, current hardware, implemented firmware behaviour, what still needs testing and why the project is open source.
 
 ### Post 2 — PWM engineering update
 Show measured PWM input behaviour, startup-order testing and the fixes or open issues. Include receiver model and test setup.
@@ -61,13 +61,13 @@ Publish a transparent funding note describing what money will be used for. Do no
 
 ## Launch announcement draft
 
-OpenRC LED is an open-source STM32-based RC LED control platform.
+Multi Fuse is an open-source RC receiver-controlled, ten-channel output controller.
 
-The project starts with an STM32F401CCU6 Black Pill implementation and aims to grow into a flexible RC electronics platform with native PWM and CRSF receiver input support, configurable control logic, LED outputs and better diagnostics.
+The current firmware targets an STM32F411CCU6 Black Pill. It reads PWM trigger and mode signals and controls ten output channels. CRSF input and configurable channel mapping are planned; hardware validation and receiver compatibility still need to be documented.
 
-The immediate engineering focus is making PWM input reliable across receiver startup conditions, validating RadioMaster ER4 / ER5 behaviour, and developing a clean CRSF input backend.
+The immediate engineering focus is validating PWM startup and signal-loss behaviour, documenting RadioMaster ER4 / ER5 testing, and developing a separate CRSF input backend.
 
-I'm opening development to the community. I would appreciate help with firmware, protocol implementation, receiver testing, hardware validation, documentation and constructive feedback.
+Development is open to the community. Help with firmware, protocol implementation, receiver testing, hardware validation, documentation and constructive feedback is welcome.
 
 If you have an STM32, ELRS receiver or embedded development experience, please follow the repository, open an issue or join the discussions.
 

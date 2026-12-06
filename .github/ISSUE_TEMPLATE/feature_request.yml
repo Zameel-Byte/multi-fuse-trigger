@@ -25,7 +25,7 @@ body:
         - CRSF input
         - Receiver compatibility
         - Trigger / mode logic
-        - LED outputs
+        - Channel outputs
         - Diagnostics / USB
         - Configuration
         - Hardware
