@@ -22,3 +22,6 @@ Thumbs.db
 *.swp
 *.swo
 Hardware/STM32F4XX_FUSE_LOGIC/.history
+*.kicad_prl
+fp-info-cache
+*-backups/

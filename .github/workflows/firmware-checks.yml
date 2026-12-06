@@ -5,6 +5,8 @@ on:
     branches:
       - main
       - "fix/**"
+      - "chore/**"
+      - "docs/**"
   pull_request:
     branches:
       - main
@@ -31,3 +33,20 @@ jobs:
 
       - name: Check GPIO input configuration
         run: python3 -m unittest discover -s Firmware/Controller_F411/tests -p "test_*.py"
+
+  firmware-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GNU Arm toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-arm-none-eabi \
+            libnewlib-arm-none-eabi \
+            make
+
+      - name: Build firmware
+        run: make -C Firmware/Controller_F411

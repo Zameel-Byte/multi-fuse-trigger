@@ -1,12 +1,15 @@
 # Multi Fuse hardware notes
 
-## Firmware target
+## Hardware revisions and status
 
-- MCU: STM32F411CCU6
-- Board: STM32 Black Pill
-- Receiver: RadioMaster ER4 ELRS PWM tested; startup-order recovery remains unresolved. ER5 is not yet tested.
+There are two different hardware targets in this repository; do not treat them as interchangeable:
 
-The PCB schematic currently identifies an STM32F411CEU6, while the firmware project targets an STM32F411CCU6. Confirm the fitted part and verify the schematic, PCB, firmware configuration and board pinout agree before fabrication or use.
+- **Firmware development target:** STM32F411CCU6 Black Pill.
+- **Custom PCB design:** the schematic, board and BOM specify an STM32F411CEU6.
+
+The custom PCB mismatch has not been resolved or validated. Treat its fabrication outputs as historical prototype files, not as a ready-to-order production package. Confirm the intended MCU, footprint, memory size, firmware target, pinout and board revision before fabrication.
+
+The RadioMaster ER4 ELRS PWM receiver has been bench-tested, but startup-order and receiver power-cycle recovery still need repeatable validation. ER5 compatibility is not tested.
 
 ## Current signal assignments
 
@@ -27,6 +30,19 @@ The PCB schematic currently identifies an STM32F411CEU6, while the firmware proj
 | Output CH10 | PB12 | |
 
 The ten output GPIOs are driver-control signals, not load-power connections. Verify the driver circuit, current limits, exact board/package pinout, debug configuration and firmware GPIO initialization before wiring.
+
+## Using the KiCad files
+
+1. Open `STM32F4XX_FUSE_LOGIC.kicad_pro` in a compatible KiCad version.
+2. Review the complete schematic hierarchy and PCB against the intended MCU and board revision.
+3. Run schematic electrical-rule checks and PCB design-rule checks; resolve or explicitly document all violations.
+4. Regenerate the BOM, placement data and Gerber/drill outputs from the reviewed PCB.
+5. Compare the regenerated outputs with the files in `production/`; never assume checked-in exports match the current board.
+6. Only order boards after the MCU discrepancy, pin mapping, clearances, BOM availability, licenses and fabrication outputs have been reviewed.
+
+The `production/` directory contains a BOM, component-placement data, board STEP export, Gerber archive and individual Gerber/drill files. These files are included for review and reproducibility; their presence does not indicate a validated manufacturing release.
+
+KiCad `.kicad_prl` files are per-user application settings and should not be committed. A workstation-specific 3D model path may also be missing on other machines; this does not change the electrical or fabrication data.
 
 ## Electrical checks
 

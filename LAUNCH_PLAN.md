@@ -1,19 +1,21 @@
 # Multi Fuse — Public launch plan
 
+The repository is publicly accessible, but the project is not yet ready to be promoted as a fully open-source hardware release. Resolve the license and hardware-target issues below before announcing it as such.
+
 ## Positioning
 
-Multi Fuse is an open-source RC receiver-controlled, ten-channel output controller. The current firmware targets an STM32F411CCU6 Black Pill and reads PWM trigger and mode signals. CRSF support is planned, not implemented.
+Multi Fuse is an RC receiver-controlled, ten-channel output-controller project developed in public. The current firmware targets an STM32F411CCU6 Black Pill and reads PWM trigger and mode signals. CRSF support is planned, not implemented. See [third-party notices](Documentation/THIRD_PARTY_NOTICES.md) for unresolved license status.
 
 ## Before announcing
 
-1. Publish the repository with a complete, reproducible source tree.
-2. Replace the license placeholder with the complete GPL-3.0 text after checking code provenance.
-3. Reconcile the STM32F411CCU6 firmware target with the STM32F411CEU6 part listed in the PCB schematic; confirm wiring and pin assignments.
-4. Add build and flash instructions.
-5. Separate implemented, tested, planned and experimental features.
-6. Add a short bench demonstration video showing the current working firmware.
-7. Create GitHub Discussions and a first milestone.
-8. Create a list of specific contributor tasks.
+1. Resolve the intended project license against bundled third-party licenses; replace the root license placeholder only after confirmation.
+2. Select a separate license for the KiCad design and manufacturing files.
+3. Reconcile the STM32F411CCU6 firmware target with the STM32F411CEU6 part listed in the PCB design and BOM.
+4. Verify the command-line firmware build and document the flashing procedure for each supported board.
+5. Separate implemented, tested, planned and experimental features using recorded test results.
+6. Run KiCad ERC/DRC and regenerate manufacturing outputs from a reviewed board revision.
+7. Add a short bench demonstration only after the hardware behavior and safety limits are validated.
+8. Enable GitHub Discussions and add a first milestone and specific contributor tasks.
 
 ## First public milestones
 
@@ -36,7 +38,7 @@ Avoid posting the same promotional message repeatedly. Share useful technical pr
 ## Launch sequence
 
 ### Post 1 — Project introduction
-Explain the problem, current hardware, implemented firmware behaviour, what still needs testing and why the project is open source.
+Explain the problem, current hardware, implemented firmware behaviour and what still needs testing. Call it open source only after licensing is resolved.
 
 ### Post 2 — PWM engineering update
 Show measured PWM input behaviour, startup-order testing and the fixes or open issues. Include receiver model and test setup.
@@ -61,11 +63,11 @@ Publish a transparent funding note describing what money will be used for. Do no
 
 ## Launch announcement draft
 
-Multi Fuse is an open-source RC receiver-controlled, ten-channel output controller.
+Multi Fuse is an RC receiver-controlled, ten-channel output-controller project developed in public.
 
 The current firmware targets an STM32F411CCU6 Black Pill. It reads PWM trigger and mode signals and controls ten output channels. CRSF input and configurable channel mapping are planned; hardware validation and receiver compatibility still need to be documented.
 
-The immediate engineering focus is validating PWM startup and signal-loss behaviour, documenting RadioMaster ER4 / ER5 testing, and developing a separate CRSF input backend.
+The repository is not yet ready for an open-source release: third-party license compatibility and the custom-PCB MCU mismatch still need resolution. The immediate engineering focus is validating PWM startup and signal-loss behaviour, documenting RadioMaster ER4 / ER5 testing, and developing a separate CRSF input backend.
 
 Development is open to the community. Help with firmware, protocol implementation, receiver testing, hardware validation, documentation and constructive feedback is welcome.
 

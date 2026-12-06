@@ -6,10 +6,12 @@ This roadmap is a planning document, not a promise of delivery dates. Priorities
 
 - [ ] Publish repository and project documentation
 - [ ] Confirm license and third-party code provenance
-- [ ] Add reproducible STM32CubeIDE project
+- [x] Add a reproducible GNU Arm command-line firmware build
+- [ ] Verify STM32CubeIDE clean-clone build
 - [ ] Document board wiring and pin assignments
 - [ ] Reconcile the STM32F411CCU6 firmware target with the STM32F411CEU6 part listed in the PCB schematic
 - [ ] Establish baseline build and bench-test procedure
+- [ ] Select and apply a license for the hardware design files
 
 ## Milestone 1 — PWM reliability
 

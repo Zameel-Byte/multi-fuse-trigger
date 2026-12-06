@@ -1,6 +1,8 @@
 # Multi Fuse
 
-Multi Fuse is an open-source, receiver-controlled, ten-channel output controller. The current firmware project targets an STM32F411CCU6 Black Pill and uses two PWM receiver channels to control ten switched outputs.
+[![Firmware checks](https://github.com/Zameel-Byte/multi-fuse-trigger/actions/workflows/firmware-checks.yml/badge.svg?branch=main)](https://github.com/Zameel-Byte/multi-fuse-trigger/actions/workflows/firmware-checks.yml)
+
+Multi Fuse is a receiver-controlled, ten-channel output-controller project developed in public. The current firmware project targets an STM32F411CCU6 Black Pill and uses two PWM receiver channels to control ten switched outputs.
 
 > **Status:** Early development. Firmware is present, but receiver compatibility, output wiring and safety behaviour still require documented bench validation. Planned features are identified below.
 
@@ -71,11 +73,15 @@ Documentation/             Hardware, testing, roadmap and release notes
 ## Build and setup
 
 1. Read [the hardware notes](Documentation/HARDWARE.md) and [the bench-test guide](Documentation/TESTING.md) before connecting receiver or output wiring.
-2. Install STM32CubeIDE.
-3. Import `Firmware/Controller_F411` as an existing STM32CubeIDE project. Its IDE project name is `Multi_Fuse`.
-4. Review the MCU, clock, GPIO and receiver-input configuration for your board revision.
-5. Build with STM32CubeIDE. A clean-clone build and a universal flashing procedure have not yet been documented.
-6. Bench-test with channel loads disconnected or safely current-limited before connecting external equipment.
+2. Follow [the firmware build guide](Documentation/BUILDING.md). Use STM32CubeIDE on Windows, or GNU Make and the GNU Arm Embedded Toolchain for a command-line build.
+3. Confirm that your physical board and MCU match the firmware target before flashing.
+4. Bench-test with channel loads disconnected or safely current-limited before connecting external equipment.
+
+The command-line build produces `.elf`, `.hex` and `.bin` files under `Firmware/Controller_F411/build/`. GitHub Actions builds the firmware and runs host-side regression checks on every push to `main` and matching pull requests.
+
+## Hardware files
+
+The KiCad design and manufacturing exports are provided under [`Hardware/STM32F4XX_FUSE_LOGIC`](Hardware/STM32F4XX_FUSE_LOGIC). These files are not currently approved as a fabrication release: the PCB design and BOM specify an STM32F411CEU6, while the firmware target is an STM32F411CCU6 Black Pill. Review [the hardware notes](Documentation/HARDWARE.md) before using any manufacturing outputs.
 
 ## Safety
 
@@ -98,7 +104,7 @@ Priorities are receiver validation, output and failsafe testing, CRSF input, and
 
 ## License
 
-The `LICENSE` file currently contains a placeholder for GPL-3.0-only, not the complete license text. Replace it with the complete license and confirm third-party code provenance before a public source release. Hardware files may require a separate license.
+The root `LICENSE` file currently states an intention to use GPL-3.0-only but is still a placeholder, not a complete license. Vendored STM32 HAL and USB middleware also carry separate ST terms, whose compatibility with the intended project license has not been resolved. Hardware design files do not yet have a separate license. Review [third-party notices](Documentation/THIRD_PARTY_NOTICES.md) and the [release checklist](Documentation/RELEASE_CHECKLIST.md) before treating the repository as an open-source release or redistributing it.
 
 ## Project links
 

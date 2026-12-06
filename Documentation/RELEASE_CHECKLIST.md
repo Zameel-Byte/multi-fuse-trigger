@@ -1,28 +1,32 @@
-# Multi Fuse first public release checklist
+# Multi Fuse release checklist
 
-Do not tag a stable release until the relevant items are complete.
+The repository is in early development. Do not tag a stable release or describe the hardware as production-ready until the relevant items are complete.
 
 ## Source and legal
 
 - [ ] Confirm Multi Fuse project name and repository ownership
 - [ ] Review all source files for third-party code and license compatibility
-- [ ] Replace LICENSE placeholder with complete GPL-3.0 text
-- [ ] Confirm whether hardware files are included and choose a separate hardware license
+- [ ] Replace the root LICENSE placeholder with the complete, intended software license
+- [ ] Resolve the ST SLA0044 notices in the bundled HAL and USB middleware against the intended project license
+- [ ] Choose and add a separate license for hardware design files
+- [ ] Add clear license/provenance notices for vendored STM32 and USB middleware
 - [ ] Remove credentials, secrets and private receiver data
 
 ## Reproducibility
 
 - [ ] Commit complete STM32CubeIDE project
-- [ ] Document required STM32CubeIDE version
+- [ ] Document required STM32CubeIDE version and GNU Arm toolchain version
 - [ ] Document STM32F411CCU6 target, exact board revision and build configuration
-- [ ] Confirm clean build from a fresh clone
+- [ ] Confirm command-line and STM32CubeIDE builds from a fresh clone
 - [ ] Document flashing and recovery procedure
 
 ## Hardware and testing
 
-- [ ] Reconcile the STM32F411CEU6 part shown in the schematic with the STM32F411CCU6 firmware target
+- [ ] Reconcile the STM32F411CEU6 part shown in the custom PCB files with the STM32F411CCU6 firmware target
 - [ ] Confirm pin map against actual schematic and board
 - [ ] Add wiring diagram
+- [ ] Run and record KiCad ERC and DRC on the release revision
+- [ ] Regenerate and verify BOM, placement, Gerber and drill outputs from the release revision
 - [ ] Record receiver and firmware versions
 - [ ] Add PWM startup and signal-loss test results
 - [ ] Confirm channel-output driver and electrical limits
