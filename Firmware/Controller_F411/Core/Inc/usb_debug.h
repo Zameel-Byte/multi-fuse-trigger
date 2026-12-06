@@ -13,6 +13,10 @@ uint8_t USB_DebugPrintStatus(
     uint8_t mode_valid,
     uint8_t trigger_frames,
     uint8_t mode_frames,
+    uint32_t trigger_rising,
+    uint32_t trigger_falling,
+    uint32_t mode_rising,
+    uint32_t mode_falling,
     uint8_t safety_state
 );
 

@@ -225,8 +225,10 @@ int main(void)
           lastDebugPrint = HAL_GetTick();
 
           PWM_InputStatus_t debug_pwm;
+          PWM_EdgeCounters_t debug_edges;
 
           PWM_Input_GetStatus(&debug_pwm);
+          PWM_Input_GetEdgeCounters(&debug_edges);
 
           USB_DebugPrintStatus(
               debug_pwm.trigger_us,
@@ -235,6 +237,10 @@ int main(void)
               debug_pwm.mode_valid,
               debug_pwm.trigger_frames,
               debug_pwm.mode_frames,
+              debug_edges.trigger_rising,
+              debug_edges.trigger_falling,
+              debug_edges.mode_rising,
+              debug_edges.mode_falling,
               (uint8_t)Safety_GetState()
           );
       }

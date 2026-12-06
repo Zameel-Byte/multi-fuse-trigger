@@ -28,18 +28,27 @@ uint8_t USB_DebugPrintStatus(
     uint8_t mode_valid,
     uint8_t trigger_frames,
     uint8_t mode_frames,
+    uint32_t trigger_rising,
+    uint32_t trigger_falling,
+    uint32_t mode_rising,
+    uint32_t mode_falling,
     uint8_t safety_state)
 {
     int length = snprintf(
         tx_buffer,
         sizeof(tx_buffer),
-        "TRI:%u us V:%u F:%u | MOD:%u us V:%u F:%u | SAFETY:%u\r\n",
+        "TRI:%u us V:%u F:%u | MOD:%u us V:%u F:%u | "
+        "EDGE CH2 R:%lu F:%lu CH3 R:%lu F:%lu | SAFETY:%u\r\n",
         trigger_us,
         trigger_valid,
         trigger_frames,
         mode_us,
         mode_valid,
         mode_frames,
+        (unsigned long)trigger_rising,
+        (unsigned long)trigger_falling,
+        (unsigned long)mode_rising,
+        (unsigned long)mode_falling,
         safety_state
     );
 
