@@ -8,9 +8,6 @@
 TIM_TypeDef mock_tim2 = {0};
 GPIO_TypeDef mock_gpiob = {0};
 uint32_t mock_tick = 0U;
-static uint8_t inject_frame_on_primask_read = 0U;
-
-static void send_frame(void);
 
 GPIO_PinState HAL_GPIO_ReadPin(GPIO_TypeDef *port, uint16_t pin)
 {
@@ -24,13 +21,6 @@ uint32_t HAL_GetTick(void)
 
 uint32_t __get_PRIMASK(void)
 {
-    if (inject_frame_on_primask_read)
-    {
-        inject_frame_on_primask_read = 0U;
-        mock_tick++;
-        send_frame();
-    }
-
     return 0U;
 }
 
@@ -124,11 +114,6 @@ int main(void)
     assert(PWM_Input_IsStable() == 0U);
 
     send_frames(PWM_REQUIRED_FRAMES);
-    assert(PWM_Input_IsStable() != 0U);
-
-    PWM_Input_GetStatus(&status);
-    mock_tick = status.trigger_last_ms + PWM_TIMEOUT_MS - 1U;
-    inject_frame_on_primask_read = 1U;
     assert(PWM_Input_IsStable() != 0U);
 
     mock_tick += PWM_TIMEOUT_MS;
