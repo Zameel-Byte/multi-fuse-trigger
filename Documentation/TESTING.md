@@ -47,6 +47,20 @@ For the next ER4 or ER5A V2 run, record USB status continuously from before rece
 
 The ER5A V2 is the current validation target. RadioMaster lists it as an ELRS PWM receiver. With PWM outputs selected, it uses the same type of receiver-to-controller signal that the firmware captures; CRSF support is not required for this wiring. This is interface-level expectation only, not a compatibility test. Before connecting it, verify its channel-to-output mapping, signal voltage, refresh rate and failsafe behavior. Then repeat the PWM startup and channel-output tests above and record the ER5A V2 firmware version and results. ER5C V2 remains a separate, untested variant.
 
+## ELRS PWM receiver emulator
+
+The host test suite emulates receiver output at the PWM input callback. It covers:
+
+- No PWM pulses before transmitter connection, followed by link startup and input recovery.
+- Receiver power cycling and recovery after the 100 ms input timeout.
+- ELRS PWM frame rates from 50 Hz through 400 Hz, using normal (988–2012 us) and extended (885–2115 us) servo pulse ranges.
+- Configured failsafe PWM values (CH2 1500 us and CH3 988 us in the emulator).
+- Serial-like short transitions and half-width pulses below the firmware's 800 us minimum; neither should validate as servo PWM.
+
+ExpressLRS can also select serial output (such as CRSF or SBUS) in its Lua/WebUI configuration; that output is not decoded by this PWM firmware. Do not route serial output to PB14/PB15 and expect PWM capture. Select servo-style PWM, map receiver CH2/CH3 to PB15/PB14, and set a safe CH2 failsafe value. The firmware accepts the documented normal and extended servo ranges; half-width pulses are not fully supported, and duty-cycle, binary and DShot modes are not servo PWM. See the [ExpressLRS PWM receiver documentation](https://www.expresslrs.org/hardware/pwm-receivers/#serial-output).
+
+These are software-emulated signal tests, not tests of an ER4/ER5A RF link, electrical voltage, MCU EXTI hardware, physical power sequencing or channel outputs. The serial test uses short transitions, not actual CRSF/SBUS frames or their interrupt load. A real receiver-and-board bench test is still required.
+
 ## Channel-output test record
 
 | Field | Value |

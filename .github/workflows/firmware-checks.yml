@@ -24,7 +24,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v5
 
-      - name: Compile and run PWM input tests
+      - name: Compile and run PWM receiver emulator tests
         run: |
           gcc -std=c11 -Wall -Wextra -Werror \
             -IFirmware/Controller_F411/tests \
