@@ -1,0 +1,33 @@
+name: Firmware checks
+
+on:
+  push:
+    branches:
+      - main
+      - "fix/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile and run PWM input tests
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror \
+            -IFirmware/Controller_F411/tests \
+            -IFirmware/Controller_F411/Core/Inc \
+            Firmware/Controller_F411/tests/test_pwm_input.c \
+            -o "$RUNNER_TEMP/test_pwm_input"
+          "$RUNNER_TEMP/test_pwm_input"
+
+      - name: Check GPIO input configuration
+        run: python3 -m unittest discover -s Firmware/Controller_F411/tests -p "test_*.py"

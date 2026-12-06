@@ -492,7 +492,7 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pins : MODE_Pin TRIGGER_Pin */
   GPIO_InitStruct.Pin = MODE_Pin|TRIGGER_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW; //added
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 

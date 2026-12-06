@@ -35,6 +35,10 @@ The `989 us` trigger value is a valid low position. It will not activate an outp
 
 The firmware requires 20 valid frames per input and then 500 ms of stable signal before becoming active. At a 50 Hz frame rate, this is about 0.9 seconds after valid pulses begin; allow at least 2 seconds when repeating the test and record the actual receiver update rate.
 
+PB14 (mode) and PB15 (trigger) use internal pull-downs in both the CubeMX configuration and firmware GPIO initialization. This keeps the inputs at a defined low level when the receiver is unpowered or disconnected. Verify the signal voltage is safe for the STM32 before connecting the receiver.
+
+The free GitHub Actions workflow runs host-side PWM startup, invalid-pulse, timeout and recovery tests, and checks that the CubeMX and firmware GPIO pull configurations stay aligned. These automated checks do not replace the ER4 power-sequence bench test.
+
 For the next run, record USB status continuously from before receiver power-up, measure both PWM pins during the failed startup, note the elapsed time before and after the receiver power cycle, then move CH2 from below `1200 us` to above `1800 us` while the status reports `SAFETY:2`.
 
 ## Channel-output test record
