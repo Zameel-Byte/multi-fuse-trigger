@@ -18,7 +18,7 @@ Multi Fuse is an open-source RC receiver-controlled, ten-channel output controll
 ## First public milestones
 
 - PWM input reliability and receiver startup behaviour.
-- RadioMaster ER4 / ER5 validation.
+- RadioMaster ER4 / PWM validation.
 - CRSF UART input backend.
 - Signal-loss and failsafe behaviour.
 - USB diagnostics and documentation.

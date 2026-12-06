@@ -4,6 +4,8 @@ Multi Fuse is an open-source, receiver-controlled, ten-channel output controller
 
 > **Status:** Early development. Firmware is present, but receiver compatibility, output wiring and safety behaviour still require documented bench validation. Planned features are identified below.
 
+**Built openly. Improved together.**
+
 ## Current hardware target
 
 | Function | Assignment |
@@ -15,6 +17,8 @@ Multi Fuse is an open-source, receiver-controlled, ten-channel output controller
 | Mode input | PB14 — receiver CH3 PWM |
 | Status LED | PC13 — active LOW |
 | Channel outputs | CH1–CH10; GPIO mapping below |
+| Receiver validation | RadioMaster ER4 / ER5 not yet documented as validated |
+| Additional input protocol | CRSF — planned |
 
 | Output channel | MCU pin | Output channel | MCU pin |
 |---|---|---|---|
