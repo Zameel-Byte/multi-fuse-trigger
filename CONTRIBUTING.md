@@ -12,7 +12,7 @@ Thank you for helping improve OpenRC LED. Contributions of code, testing, docume
 ## Good first contributions
 
 - Reproduce and document PWM input behaviour.
-- Test startup order with RadioMaster ER4 and ER5 receivers.
+- Test startup order with RadioMaster ER4 and other PWM receivers.
 - Record timer/channel configuration and measured pulse widths.
 - Improve USB diagnostic messages.
 - Add CRSF protocol research, decoder tests or documentation.
