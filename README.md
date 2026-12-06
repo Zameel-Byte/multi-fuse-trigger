@@ -132,7 +132,7 @@ Hardware design files, if published, should receive a separately selected open-h
 
 ## Project links
 
-- Repository: `https://github.com/<YOUR-GITHUB-USERNAME>/OpenRC-LED`
+- Repository: `https://github.com/Zameel-Byte/multi-fuse-trigger`
 - Discussions: enable GitHub Discussions after creating the repository.
 - Issues: use the repository Issues tab.
 - Funding: add a verified funding link only after setting up the relevant account.
