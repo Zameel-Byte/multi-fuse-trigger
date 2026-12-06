@@ -24,7 +24,7 @@ This roadmap is a planning document, not a promise of delivery dates. Priorities
 - [ ] Test repeated cold starts and power cycles
 - [ ] Reproduce and resolve the ER4 receiver startup / power-cycle recovery issue
 - [ ] Validate all ten channel outputs and external driver limits
-- [ ] Publish ER4 test results; test ER5 separately
+- [ ] Publish ER4 results and test ER5A V2 / ER5C V2 separately
 
 ## Milestone 2 — CRSF input
 
