@@ -28,7 +28,7 @@ The repository is in early development. Do not tag a stable release or describe 
 - [ ] Add wiring diagram
 - [ ] Run and record KiCad ERC and DRC on the release revision
 - [ ] Regenerate and verify BOM, placement, Gerber and drill outputs from the release revision
-- [ ] Record exact receiver model/variant and firmware versions
+- [ ] Record receiver and firmware versions
 - [ ] Add PWM startup and signal-loss test results
 - [ ] Confirm channel-output driver and electrical limits
 - [ ] Clearly label untested features

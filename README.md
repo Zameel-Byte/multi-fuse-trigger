@@ -2,7 +2,7 @@
 
 [![Firmware checks](https://github.com/Zameel-Byte/multi-fuse-trigger/actions/workflows/firmware-checks.yml/badge.svg?branch=main)](https://github.com/Zameel-Byte/multi-fuse-trigger/actions/workflows/firmware-checks.yml)
 
-Multi Fuse is a receiver-controlled, ten-channel output-controller project developed in public. The current firmware project targets an STM32F411CCU6 Black Pill and uses two individual PWM receiver outputs to control ten switched outputs.
+Multi Fuse is a receiver-controlled, ten-channel output-controller project developed in public. The current firmware project targets an STM32F411CCU6 Black Pill and uses two PWM receiver channels to control ten switched outputs.
 
 > **Status:** Early development. Firmware is present, but receiver compatibility, output wiring and safety behaviour still require documented bench validation. Planned features are identified below.
 
@@ -19,7 +19,7 @@ Multi Fuse is a receiver-controlled, ten-channel output-controller project devel
 | Mode input | PB14 — receiver CH3 PWM |
 | Status LED | PC13 — active LOW |
 | Channel outputs | CH1–CH10; GPIO mapping below |
-| Receiver validation | ER4 PWM bench observation; ER5A V2 / ER5C V2 not tested |
+| Receiver validation | RadioMaster ER4 / ER5 not yet documented as validated |
 | Additional input protocol | CRSF — planned |
 
 | Output channel | MCU pin | Output channel | MCU pin |
@@ -35,7 +35,6 @@ The GPIO pins are control signals for the external output-driver circuitry; do n
 ## Firmware behaviour
 
 - The firmware reads receiver CH2 as the trigger and CH3 as the mode input.
-- The receiver-to-controller interface is individual PWM, regardless of whether the radio link uses ExpressLRS. This is not CRSF serial input.
 - It waits for both PWM inputs to become valid and remain stable before enabling the application logic.
 - CH2 must rise above 1800 us to trigger an output; CH3 selects how many successive channels are activated: one, two or three.
 - Loss of valid receiver input returns the firmware to its safe state and clears the channel outputs.
@@ -52,8 +51,8 @@ These are behaviours present in the source; they are not a claim that the system
 | PWM trigger and mode input | Implemented; receiver validation pending |
 | Startup gating and signal timeout | Implemented; bench validation pending |
 | USB CDC diagnostics | Implemented; validation pending |
-| RadioMaster ER4 PWM | Bench observation: works receiver-first; MCU-first startup/power-cycle behavior needs repeatable validation |
-| RadioMaster ER5A V2 / ER5C V2 PWM | Not tested; expected to use the same generic PWM input path when channel mapping and electrical levels are correct |
+| RadioMaster ER4 PWM | Works receiver-first; MCU-first startup/power-cycle recovery issue remains under investigation |
+| RadioMaster ER5 compatibility | Not yet tested |
 | CRSF input | Planned |
 | Configurable channel mapping | Planned |
 | Firmware update / bootloader | Planned |

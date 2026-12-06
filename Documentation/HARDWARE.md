@@ -14,7 +14,7 @@ fabrication outputs remain unverified; do not treat them as a ready-to-order
 production package. Confirm the intended MCU, footprint, memory size, firmware
 image, pinout and board revision before fabrication or use.
 
-The RadioMaster ER4 ELRS receiver's individual PWM outputs have been bench-tested, but startup-order and receiver power-cycle recovery still need repeatable validation. RadioMaster lists the [ER5A V2](https://radiomasterrc.com/products/er5a-v2-2-4ghz-elrs-pwm-receiver) and [ER5C V2](https://radiomasterrc.com/products/er5c-v2-2-4ghz-elrs-pwm-receiver) as ELRS PWM receivers. Their receiver-to-controller interface is therefore PWM, not CRSF serial, when using those outputs. The firmware's generic PWM capture does not identify a receiver model, so compatibility is expected only if the selected variant's configured PWM outputs, channel mapping, signal voltage and timing match the board inputs. Neither ER5 variant has been tested on this board.
+The RadioMaster ER4 ELRS PWM receiver has been bench-tested, but startup-order and receiver power-cycle recovery still need repeatable validation. ER5 compatibility is not tested.
 
 ## Current signal assignments
 

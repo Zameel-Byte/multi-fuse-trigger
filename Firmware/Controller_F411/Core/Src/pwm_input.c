@@ -91,14 +91,14 @@ void PWM_Input_EXTI_Callback(uint16_t GPIO_Pin)
 {
     if (GPIO_Pin == GPIO_PIN_15)
     {
-        /* Receiver PWM CH2 -> PB15 -> Trigger */
+        /* ER4 CH2 -> PB15 -> Trigger */
         PWM_ProcessEdge(&trigger_channel,
                         GPIOB,
                         GPIO_PIN_15);
     }
     else if (GPIO_Pin == GPIO_PIN_14)
     {
-        /* Receiver PWM CH3 -> PB14 -> Mode */
+        /* ER4 CH3 -> PB14 -> Mode */
         PWM_ProcessEdge(&mode_channel,
                         GPIOB,
                         GPIO_PIN_14);
