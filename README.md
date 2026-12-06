@@ -19,7 +19,7 @@ Multi Fuse is a receiver-controlled, ten-channel output-controller project devel
 | Mode input | PB14 — receiver CH3 PWM |
 | Status LED | PC13 — active LOW |
 | Channel outputs | CH1–CH10; GPIO mapping below |
-| Receiver validation | ER4 PWM bench observation; ER5A V2 / ER5C V2 not tested |
+| Receiver validation | ER4 PWM bench observation; ER5A V2 identified but not tested; ER5C V2 not tested |
 | Additional input protocol | CRSF — planned |
 
 | Output channel | MCU pin | Output channel | MCU pin |
@@ -53,7 +53,8 @@ These are behaviours present in the source; they are not a claim that the system
 | Startup gating and signal timeout | Implemented; bench validation pending |
 | USB CDC diagnostics | Implemented; validation pending |
 | RadioMaster ER4 PWM | Bench observation: works receiver-first; MCU-first startup/power-cycle behavior needs repeatable validation |
-| RadioMaster ER5A V2 / ER5C V2 PWM | Not tested; expected to use the same generic PWM input path when channel mapping and electrical levels are correct |
+| RadioMaster ER5A V2 PWM | Identified as the current test target; not tested on this board; generic PWM path expected if mapping and electrical levels match |
+| RadioMaster ER5C V2 PWM | Not tested |
 | CRSF input | Planned |
 | Configurable channel mapping | Planned |
 | Firmware update / bootloader | Planned |

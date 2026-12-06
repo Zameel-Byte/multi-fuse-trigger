@@ -43,9 +43,9 @@ The free GitHub Actions workflow runs host-side PWM startup, invalid-pulse, time
 
 For the next run, record USB status continuously from before receiver power-up, measure both PWM pins during the failed startup, note the elapsed time before and after the receiver power cycle, then move CH2 from below `1200 us` to above `1800 us` while the status reports `SAFETY:2`.
 
-## ER5 PWM compatibility
+## ER5A V2 PWM compatibility (pending)
 
-RadioMaster's official catalog identifies the ER5A V2 and ER5C V2 as ELRS PWM receivers. With PWM outputs selected, they use the same type of receiver-to-controller signal that the firmware captures; CRSF support is not required for this wiring. This is interface-level expectation only, not a compatibility test. Verify the exact ER5 model, its channel-to-output mapping, signal voltage, refresh rate and failsafe behavior before connecting it. Then repeat the PWM startup and channel-output tests above and record results separately for each variant.
+The ER5A V2 is the current validation target. RadioMaster lists it as an ELRS PWM receiver. With PWM outputs selected, it uses the same type of receiver-to-controller signal that the firmware captures; CRSF support is not required for this wiring. This is interface-level expectation only, not a compatibility test. Before connecting it, verify its channel-to-output mapping, signal voltage, refresh rate and failsafe behavior. Then repeat the PWM startup and channel-output tests above and record the ER5A V2 firmware version and results. ER5C V2 remains a separate, untested variant.
 
 ## Channel-output test record
 
