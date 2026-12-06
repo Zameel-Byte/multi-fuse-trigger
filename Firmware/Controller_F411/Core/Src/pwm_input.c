@@ -148,10 +148,9 @@ void PWM_Input_GetStatus(PWM_InputStatus_t *status)
 /* Check whether both PWM inputs are stable */
 uint8_t PWM_Input_IsStable(void)
 {
-    uint32_t now = HAL_GetTick();
-
     uint32_t primask = __get_PRIMASK();
     __disable_irq();
+    uint32_t now = HAL_GetTick();
 
     /* Check trigger timeout */
     if ((uint32_t)(now - trigger_channel.last_ms) >= PWM_TIMEOUT_MS)
