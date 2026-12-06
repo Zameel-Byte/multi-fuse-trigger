@@ -11,6 +11,7 @@ file and notices with that component.
 | STM32 USB device library | `Firmware/Controller_F411/Middlewares/ST/STM32_USB_Device_Library/` | ST SLA0044 terms |
 | Project firmware and documentation | Repository root and application sources | Software license unresolved; the project previously stated an intention to use GPL-3.0-only |
 | Original Multi Fuse hardware design | `Hardware/` | CERN-OHL-S-2.0; see `Hardware/LICENSE` |
+| KiCad library and model references | `Hardware/` | SamacSys assets are referenced; their separate terms and redistribution status have not been verified |
 
 The checked-in ST HAL and USB license texts state that those components must
 not be used under “Open Source Terms.” No `Package_license` file was found in

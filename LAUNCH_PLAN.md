@@ -9,7 +9,7 @@ Multi Fuse is an RC receiver-controlled, ten-channel output-controller project d
 ## Before announcing
 
 1. Resolve the intended project license against bundled third-party licenses; replace the root license placeholder only after confirmation.
-2. Apply CERN-OHL-S-2.0 to original KiCad design files and review third-party assets.
+2. Verify third-party KiCad assets and confirm CERN-OHL-S-2.0 applies only to original design files.
 3. Verify both STM32F411CCU6 and STM32F411CEU6 build targets and confirm the physical board variant before flashing or fabrication.
 4. Verify the command-line firmware build and document the flashing procedure for each supported board.
 5. Separate implemented, tested, planned and experimental features using recorded test results.

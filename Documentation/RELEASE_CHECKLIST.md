@@ -6,9 +6,10 @@ The repository is in early development. Do not tag a stable release or describe 
 
 - [ ] Confirm Multi Fuse project name and repository ownership
 - [ ] Review all source files for third-party code and license compatibility
-- [ ] Replace the root LICENSE placeholder with the complete, intended software license
+- [ ] Select and apply a software license compatible with all included software components
 - [ ] Resolve the ST SLA0044 notices in the bundled HAL and USB middleware against the intended project license
 - [x] Choose and add CERN-OHL-S-2.0 for original hardware design files
+- [ ] Verify and attribute third-party SamacSys symbol, footprint and 3D-model assets
 - [ ] Add clear license/provenance notices for vendored STM32 and USB middleware
 - [ ] Remove credentials, secrets and private receiver data
 

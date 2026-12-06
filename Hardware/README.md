@@ -17,7 +17,9 @@ of your changes.
 This license applies only to original Multi Fuse hardware design material. It
 does not relicense manufacturer datasheets, external symbol/footprint/3D-model
 assets, trademarks or physical components; those retain their own applicable
-terms. No CERN endorsement is implied.
+terms. The KiCad files reference SamacSys library assets, and the board refers
+to a workstation-local 3D model path; those assets are not included or
+licensed by this notice. No CERN endorsement is implied.
 
 For board review and fabrication guidance, see
 [`Documentation/HARDWARE.md`](../Documentation/HARDWARE.md). The supplied
