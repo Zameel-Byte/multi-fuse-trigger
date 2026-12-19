@@ -220,6 +220,7 @@ int main(void)
 //               (unsigned long)edges.mode_falling);
 //
 //      USB_DebugPrint(edge_msg);
+      LED_Update();
       if ((uint32_t)(HAL_GetTick() - lastDebugPrint) >= 500U)
       {
           lastDebugPrint = HAL_GetTick();

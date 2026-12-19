@@ -15,6 +15,8 @@
 void LED_Init(void);
 void LED_AllOff(void);
 void LED_LightNext(uint8_t count);
+void LED_Update(void);
+
 void LED_StatusOff(void);
 void LED_StatusOn(void);
 
